@@ -1,0 +1,89 @@
+[workspace]
+name = "ml-playground"
+channels = ["conda-forge"]
+platforms = [
+    # { name = "cu135-linux-64", subdir = "linux-64", cuda = "13.5" },
+    { name = "cu134-linux-64", subdir = "linux-64", cuda = "13.4" },
+    { name = "cu132-linux-64", subdir = "linux-64", cuda = "13.2" },
+    { name = "cpu-linux-64", subdir = "linux-64" },
+    { subdir = "osx-arm64", macos = "14.0" },
+]
+
+[dependencies]
+python = "~=3.15.0"
+ffmpeg = "~=9.0"
+
+[pypi-dependencies]
+ipykernel = "==7.2.0"
+ipywidgets = "==8.1.8"
+pyright = "==1.1.414"
+
+[target."cu135-*".pypi-dependencies]
+torch = { version = "==2.16.0", index = "https://download.pytorch.org/whl/cu135" }
+torchaudio = { version = "==2.11.1", index = "https://download.pytorch.org/whl/cu135" }
+torchcodec = { version = "==1.0.0", index = "https://download.pytorch.org/whl/cu135" }
+torchvision = { version = "==0.29.2", index = "https://download.pytorch.org/whl/cu135" }
+
+[target."cu134-*".pypi-dependencies]
+torch = { version = "==2.16.0", index = "https://download.pytorch.org/whl/cu134" }
+torchaudio = { version = "==2.11.1", index = "https://download.pytorch.org/whl/cu134" }
+torchcodec = { version = "==1.0.0", index = "https://download.pytorch.org/whl/cu134" }
+torchvision = { version = "==0.29.2", index = "https://download.pytorch.org/whl/cu134" }
+
+[target."cu132-*".pypi-dependencies]
+torch = { version = "==2.16.0", index = "https://download.pytorch.org/whl/cu132" }
+torchaudio = { version = "==2.11.1", index = "https://download.pytorch.org/whl/cu132" }
+torchcodec = { version = "==1.0.0", index = "https://download.pytorch.org/whl/cu132" }
+torchvision = { version = "==0.29.2", index = "https://download.pytorch.org/whl/cu132" }
+
+[target."cpu-*".pypi-dependencies]
+torch = { version = "==2.16.0", index = "https://download.pytorch.org/whl/cpu" }
+torchaudio = { version = "==2.11.1", index = "https://download.pytorch.org/whl/cpu" }
+torchcodec = { version = "==1.0.0", index = "https://download.pytorch.org/whl/cpu" }
+torchvision = { version = "==0.29.2", index = "https://download.pytorch.org/whl/cpu" }
+
+[environments.gemma-4.pypi-dependencies]
+accelerate = "==1.13.0"
+bitsandbytes = "==0.49.2"
+datasets = "==4.8.5"
+huggingface-hub = "==1.16.4"
+peft = "==0.19.1"
+trackio = { version = "==0.26.0", extras = ["gpu"] }
+transformers = "==5.9.0"
+trl = "==1.5.1"
+
+[environments.gemma-4.tasks]
+pyright = "pyright gemma-4"
+
+[environments.llm-forcedaligner.pypi-dependencies]
+accelerate = "==1.13.0"
+datasets = "==4.8.5"
+kernels = "==0.14.1"
+lightning = { version = "==2.6.5", extras = ["extra"] }
+trackio = { version = "==0.26.0", extras = ["gpu"] }
+transformers = "==5.9.0"
+
+[environments.llm-forcedaligner.tasks]
+pyright = "pyright llm-forcedaligner"
+
+[environments.mms.pypi-dependencies]
+accelerate = "==1.13.0"
+datasets = "==4.8.5"
+huggingface-hub = "==1.16.4"
+kernels = "==0.14.1"
+trackio = { version = "==0.26.0", extras = ["gpu"] }
+transformers = "==5.9.0"
+
+[environments.mms.tasks]
+pyright = "pyright mms"
+
+[environments.qwen3-forcedaligner.pypi-dependencies]
+accelerate = "==1.13.0"
+datasets = "==4.8.5"
+huggingface-hub = "==1.16.4"
+qwen-asr = { git = "https://github.com/One-sixth/Qwen3-ASR.git", branch = "support-transformers-v5.4" }
+trackio = { version = "==0.26.0", extras = ["gpu"] }
+transformers = "==5.9.0"
+
+[environments.qwen3-forcedaligner.tasks]
+pyright = "pyright qwen3-forcedaligner"

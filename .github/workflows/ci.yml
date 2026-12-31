@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: ["main", "renovate/*"]
+    # tags: ["*.*.*"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        environment:
+          - gemma-4
+          - llm-forcedaligner
+          - mms
+          - qwen3-forcedaligner
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: prefix-dev/setup-pixi@v0.11.3
+        with:
+          cache: true
+          cache-write: ${{ github.event_name == 'push' && github.ref_name == 'main' }}
+          environments: ${{ matrix.environment }}
+      - run: pixi run -e ${{ matrix.environment }} pyright
