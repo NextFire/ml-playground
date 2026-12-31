@@ -15,7 +15,7 @@ ffmpeg = "~=9.0"
 
 [pypi-dependencies]
 ipykernel = "==7.4.0"
-ipywidgets = "==8.1.8"
+ipywidgets = "==8.1.9"
 pyright = "==1.1.414"
 
 [target."cu135-*".pypi-dependencies]
