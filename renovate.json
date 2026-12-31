@@ -3,5 +3,12 @@
   "extends": [
     "github>NextFire/renovate-config",
     "github>NextFire/renovate-config:python"
+  ],
+  "packageRules": [
+    {
+      "matchManagers": ["pixi"],
+      "matchDepNames": ["python"],
+      "automerge": false
+    }
   ]
 }
