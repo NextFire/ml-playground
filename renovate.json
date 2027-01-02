@@ -10,5 +10,18 @@
       "matchDepNames": ["python"],
       "automerge": false
     }
+  ],
+  "customManagers": [
+    {
+      "customType": "jsonata",
+      "description": "Track environment PyPI dependencies not extracted by the native Pixi manager",
+      "fileFormat": "toml",
+      "managerFilePatterns": ["/(^|/)pixi\\.toml$/"],
+      "matchStrings": [
+        "environments.*.`pypi-dependencies`.$each(function($value, $name) { { 'depName': $name, 'currentValue': $type($value) = 'string' ? $value : $value.version } })[$exists(currentValue)]"
+      ],
+      "datasourceTemplate": "pypi",
+      "versioningTemplate": "pep440"
+    }
   ]
 }
