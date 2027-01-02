@@ -59,7 +59,7 @@ pyright = "pyright gemma-4"
 accelerate = "==1.13.0"
 datasets = "==4.8.5"
 kernels = "==0.14.1"
-lightning = { version = "==2.6.5", extras = ["extra"] }
+lightning = { version = "==2.6.6", extras = ["extra"] }
 trackio = { version = "==0.26.0", extras = ["gpu"] }
 transformers = "==5.9.0"
 
