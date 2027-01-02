@@ -48,7 +48,7 @@ bitsandbytes = "==0.51.0"
 datasets = "==5.2.0"
 huggingface-hub = "==1.33.0"
 peft = "==0.22.0"
-trackio = { version = "==0.26.0", extras = ["gpu"] }
+trackio = { version = "==0.47.1", extras = ["gpu"] }
 transformers = "==5.9.0"
 trl = "==1.5.1"
 
@@ -60,7 +60,7 @@ accelerate = "==1.16.0"
 datasets = "==5.2.0"
 kernels = "==0.19.3"
 lightning = { version = "==2.6.6", extras = ["extra"] }
-trackio = { version = "==0.26.0", extras = ["gpu"] }
+trackio = { version = "==0.47.1", extras = ["gpu"] }
 transformers = "==5.9.0"
 
 [environments.llm-forcedaligner.tasks]
@@ -71,7 +71,7 @@ accelerate = "==1.16.0"
 datasets = "==5.2.0"
 huggingface-hub = "==1.33.0"
 kernels = "==0.19.3"
-trackio = { version = "==0.26.0", extras = ["gpu"] }
+trackio = { version = "==0.47.1", extras = ["gpu"] }
 transformers = "==5.9.0"
 
 [environments.mms.tasks]
@@ -82,7 +82,7 @@ accelerate = "==1.16.0"
 datasets = "==5.2.0"
 huggingface-hub = "==1.33.0"
 qwen-asr = { git = "https://github.com/One-sixth/Qwen3-ASR.git", branch = "support-transformers-v5.4" }
-trackio = { version = "==0.26.0", extras = ["gpu"] }
+trackio = { version = "==0.47.1", extras = ["gpu"] }
 transformers = "==5.9.0"
 
 [environments.qwen3-forcedaligner.tasks]
