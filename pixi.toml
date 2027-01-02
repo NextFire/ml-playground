@@ -50,7 +50,7 @@ huggingface-hub = "==1.33.0"
 peft = "==0.22.0"
 trackio = { version = "==0.47.1", extras = ["gpu"] }
 transformers = "==5.9.0"
-trl = "==1.5.1"
+trl = "==1.21.0"
 
 [environments.gemma-4.tasks]
 pyright = "pyright gemma-4"
