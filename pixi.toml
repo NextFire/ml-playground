@@ -58,7 +58,7 @@ pyright = "pyright gemma-4"
 [environments.llm-forcedaligner.pypi-dependencies]
 accelerate = "==1.16.0"
 datasets = "==5.2.0"
-kernels = "==0.14.1"
+kernels = "==0.19.3"
 lightning = { version = "==2.6.6", extras = ["extra"] }
 trackio = { version = "==0.26.0", extras = ["gpu"] }
 transformers = "==5.9.0"
@@ -70,7 +70,7 @@ pyright = "pyright llm-forcedaligner"
 accelerate = "==1.16.0"
 datasets = "==5.2.0"
 huggingface-hub = "==1.33.0"
-kernels = "==0.14.1"
+kernels = "==0.19.3"
 trackio = { version = "==0.26.0", extras = ["gpu"] }
 transformers = "==5.9.0"
 
