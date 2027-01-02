@@ -9,7 +9,22 @@ on:
   workflow_dispatch:
 
 jobs:
+  cache-pixi-lock:
+    runs-on: ubuntu-26.04
+    outputs:
+      cache-key: ${{ steps.pixi-lock.outputs.cache-key }}
+      pixi-version: ${{ steps.pixi-lock.outputs.pixi-version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: xarray-contrib/pixi-lock/create-and-cache@v0.1.1
+        id: pixi-lock
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: pixi-lock
+          path: pixi.lock
+
   check:
+    needs: cache-pixi-lock
     strategy:
       fail-fast: false
       matrix:
@@ -21,9 +36,13 @@ jobs:
     runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: xarray-contrib/pixi-lock/restore@v0.1.1
+        with:
+          cache-key: ${{ needs.cache-pixi-lock.outputs.cache-key }}
       - uses: prefix-dev/setup-pixi@d1af373bdf6d2a003fc7eb787cdc422fc85ab0aa # v0.11.4
         with:
+          pixi-version: ${{ needs.cache-pixi-lock.outputs.pixi-version }}
+          environments: ${{ matrix.environment }}
           cache: true
           cache-write: ${{ github.event_name == 'push' && github.ref_name == 'main' }}
-          environments: ${{ matrix.environment }}
       - run: pixi run -e ${{ matrix.environment }} pyright
