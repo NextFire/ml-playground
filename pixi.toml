@@ -46,10 +46,10 @@ torchvision = { version = "==0.29.2", index = "https://download.pytorch.org/whl/
 accelerate = "==1.16.0"
 bitsandbytes = "==0.51.0"
 datasets = "==5.2.0"
-huggingface-hub = "==1.33.0"
+huggingface-hub = "==2.8.0"
 peft = "==0.22.0"
 trackio = { version = "==0.47.1", extras = ["gpu"] }
-transformers = "==5.9.0"
+transformers = "==5.27.1"
 trl = "==1.21.0"
 
 [environments.gemma-4.tasks]
@@ -61,7 +61,7 @@ datasets = "==5.2.0"
 kernels = "==0.19.3"
 lightning = { version = "==2.6.6", extras = ["extra"] }
 trackio = { version = "==0.47.1", extras = ["gpu"] }
-transformers = "==5.9.0"
+transformers = "==5.27.1"
 
 [environments.llm-forcedaligner.tasks]
 pyright = "pyright llm-forcedaligner"
@@ -69,10 +69,10 @@ pyright = "pyright llm-forcedaligner"
 [environments.mms.pypi-dependencies]
 accelerate = "==1.16.0"
 datasets = "==5.2.0"
-huggingface-hub = "==1.33.0"
+huggingface-hub = "==2.8.0"
 kernels = "==0.19.3"
 trackio = { version = "==0.47.1", extras = ["gpu"] }
-transformers = "==5.9.0"
+transformers = "==5.27.1"
 
 [environments.mms.tasks]
 pyright = "pyright mms"
@@ -80,10 +80,10 @@ pyright = "pyright mms"
 [environments.qwen3-forcedaligner.pypi-dependencies]
 accelerate = "==1.16.0"
 datasets = "==5.2.0"
-huggingface-hub = "==1.33.0"
+huggingface-hub = "==2.8.0"
 qwen-asr = { git = "https://github.com/One-sixth/Qwen3-ASR.git", branch = "support-transformers-v5.4" }
 trackio = { version = "==0.47.1", extras = ["gpu"] }
-transformers = "==5.9.0"
+transformers = "==5.27.1"
 
 [environments.qwen3-forcedaligner.tasks]
 pyright = "pyright qwen3-forcedaligner"
